@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital - Teoría del Proceso</title>
+    <style>
+        /* Importación de fuentes elegantes y ejecutivas */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --primary-color: #0f172a; /* Azul noche ejecutivo */
+            --accent-color: #c5a059; /* Dorado jurídico */
+            --text-light: #f8fafc;
+            --text-dark: #334155;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Encabezado */
+        header {
+            background: var(--primary-color);
+            color: var(--accent-color);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Contenedor Principal */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Sección de Resumen/Motivación */
+        .info-panel {
+            background: white;
+            padding: 2rem;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            text-align: justify;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .info-panel h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-panel p {
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .highlight {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Estilos de la Ficha (Flip Card) */
+        .scene {
+            width: 320px;
+            height: 420px;
+            perspective: 1000px; /* Profundidad 3D */
+            margin: 1rem;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card__face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 2px solid var(--accent-color);
+        }
+
+        /* Cara Frontal */
+        .card__face--front {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2c3e50 100%);
+            color: var(--text-light);
+        }
+
+        .icon-container {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--accent-color);
+            margin-top: 1rem;
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 10px 0;
+            width: 100%;
+        }
+
+        .instruction-text {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Cara Posterior */
+        .card__face--back {
+            background: #fff;
+            color: var(--primary-color);
+            transform: rotateY(180deg);
+            text-align: center;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f1f5f9' fill-opacity='1' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .drive-logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1.5rem;
+        }
+
+        .access-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+            border: 1px solid var(--primary-color);
+        }
+
+        .access-btn:hover {
+            background-color: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .back-text {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5rem; }
+            main { padding: 1rem; gap: 2rem; }
+            .scene { width: 280px; height: 380px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Módulo: Teoría del Proceso</h1>
+    </header>
+
+    <main>
+        <!-- Panel Informativo -->
+        <section class="info-panel">
+            <h2>Importancia de la Fuente Documental</h2>
+            <p>
+                El dominio de la <span class="highlight">Teoría del Proceso</span> requiere trascender la simple lectura de códigos. En el marco del derecho boliviano, donde la oralidad y la constitucionalización del proceso civil exigen abogados con alta capacidad argumentativa, el acceso a la doctrina es vital.
+            </p>
+            <p>
+                Esta <strong>Biblioteca Digital</strong> ha sido curada para proporcionar los cimientos teóricos necesarios para comprender la función jurisdiccional, la acción y la excepción en nuestro sistema actual. Es su herramienta estratégica para la excelencia académica y profesional.
+            </p>
+        </section>
+
+        <!-- Ficha Interactiva -->
+        <section class="scene">
+            <div class="card" onclick="toggleCard(this)">
+                <!-- Cara Frontal -->
+                <div class="card__face card__face--front">
+                    <!-- Icono SVG de Mazo Jurídico -->
+                    <div class="icon-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#c5a059" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Mango del mazo -->
+                            <path d="M14 13l-7.5 7.5c-0.8 0.8-2.1 0.8-2.9 0c-0.8-0.8-0.8-2.1 0-2.9l7.5-7.5"></path>
+                            <!-- Cabeza del mazo -->
+                            <path d="M16 16l6-6"></path>
+                            <path d="M8 8l6-6"></path>
+                            <path d="M9 7l8 8"></path>
+                            <path d="M21 11l-8-8"></path>
+                        </svg>
+                    </div>
+                    <div class="card-title">BIBLIOTECA DIGITAL</div>
+                    <div class="instruction-text">CLIC para acceder</div>
+                </div>
+
+                <!-- Cara Posterior -->
+                <div class="card__face card__face--back">
+                    <!-- Icono de Carpeta -->
+                    <svg class="drive-logo" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    
+                    <h3>Acceso Exclusivo</h3>
+                    <p class="back-text" style="margin-top: 10px;">
+                        Material bibliográfico seleccionado para el estudio del<br>
+                        <strong>Derecho Civil Boliviano</strong>.
+                    </p>
+
+                    <a href="https://drive.google.com/drive/folders/1jqwbbDsR5flvhrFzHhn698Wv9X7VhIhO?usp=sharing" target="_blank" class="access-btn" onclick="event.stopPropagation();">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        Abrir Drive
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2024 Cátedra de Teoría del Proceso. Uso educativo exclusivo.
+    </footer>
+
+    <script>
+        // Función simple para voltear la tarjeta al hacer clic
+        function toggleCard(card) {
+            card.classList.toggle('is-flipped');
+        }
+    </script>
+</body>
+</html>
